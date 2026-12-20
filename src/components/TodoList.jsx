@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import Todo from './Todo'
 
@@ -109,11 +109,13 @@ const TodoList = () => {
         setFilter('notDone')
     }
 
-    const filteredTodos = todos.filter(todo => {
-        if (filter === 'done') return todo.isItDone
-        if (filter === 'notDone') return !todo.isItDone
-        return true
-    })
+    const filteredTodos = useMemo(() => {
+        return todos.filter(t =>{
+            if(filter === 'done') return t.isItDone
+            if(filter === 'notDone') return !t.isItDone
+            return true
+        })
+    }, [todos, filter])
 
     const filterButton = (name) => ({
         ...styles.button,
