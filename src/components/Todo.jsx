@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
+import { useAlert } from '../context/AlertContext'
 
 const Todo = ({ id, title, description, deleteTodo, handlCheckIsDone, isItDone, setTodos }) => {
     const [updatedTodo, setUpdatedTodo] = useState({ title, description })
     const [edit, setEdit] = useState(false)
+    const { showAlert } = useAlert()
 
     function handleUpdateTodo(tId) {
         setTodos(todos => todos.map(t =>
@@ -10,6 +12,7 @@ const Todo = ({ id, title, description, deleteTodo, handlCheckIsDone, isItDone, 
                 ? { ...t, title: updatedTodo.title, description: updatedTodo.description }
                 : t
         ))
+        showAlert("Updated successfully")
     }
 
     const cardStyle = {

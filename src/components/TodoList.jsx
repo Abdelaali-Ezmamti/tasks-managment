@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import Todo from './Todo'
-import { useContext } from 'react'
-import { AlertContext } from '../context/AlertContext'
+
+import { useAlert } from '../context/AlertContext'
+
 const TodoList = () => {
     const styles = {
         container: {
@@ -59,7 +60,7 @@ const TodoList = () => {
         }
     }
 
-    const { showAlert } = useContext(AlertContext)
+    const { showAlert } = useAlert()
     const [newTodo, setNewTodo] = useState('')
     const [filter, setFilter] = useState('all')
 
