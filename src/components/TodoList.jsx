@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import Todo from './Todo'
-
+import { useContext } from 'react'
+import { AlertContext } from '../context/AlertContext'
 const TodoList = () => {
     const styles = {
         container: {
@@ -58,7 +59,7 @@ const TodoList = () => {
         }
     }
 
-
+    const { showAlert } = useContext(AlertContext)
     const [newTodo, setNewTodo] = useState('')
     const [filter, setFilter] = useState('all')
 
@@ -80,12 +81,14 @@ const TodoList = () => {
         setTodos(updatedTodos)
         localStorage.setItem('todos', JSON.stringify(updatedTodos))
         setNewTodo('')
+        showAlert("Added successfully")
     }
 
     function deleteTodo(id) {
         const updatedTodos = todos.filter(td => td.id !== id)
         setTodos(updatedTodos)
         localStorage.setItem('todos', JSON.stringify(updatedTodos))
+        showAlert("Deleted successfully")
     }
 
     function handlCheckIsDone(id) {
@@ -97,6 +100,7 @@ const TodoList = () => {
         })
         setTodos(updatedTodos)
         localStorage.setItem('todos', JSON.stringify(updatedTodos))
+        showAlert("Modified successfully")
     }
 
     function handlDisplayAll() {
@@ -110,9 +114,9 @@ const TodoList = () => {
     }
 
     const filteredTodos = useMemo(() => {
-        return todos.filter(t =>{
-            if(filter === 'done') return t.isItDone
-            if(filter === 'notDone') return !t.isItDone
+        return todos.filter(t => {
+            if (filter === 'done') return t.isItDone
+            if (filter === 'notDone') return !t.isItDone
             return true
         })
     }, [todos, filter])
